@@ -33,10 +33,6 @@ def test_index_200(client):
     assert_ok(client.get("/"))
 
 
-EMPTY_PROJECT_BUG = "app bug: page 500s when project has no executions"
-KNOWN_BUGS = {
-    ("empty_project", "flaky"): "QE-7657",
-}
 # dashboard redirects by design when suite/test or execution rows are missing
 DASHBOARD_REDIRECTS = {
     "roomba_sync_data": "/roomba_sync_data/ehistoric",
@@ -49,17 +45,7 @@ def project_page_params():
         for path in PROJECT_PAGES:
             if path == "dashboard" and db in DASHBOARD_REDIRECTS:
                 continue
-            marks = (
-                [
-                    pytest.mark.xfail(
-                        strict=True,
-                        reason=f"{KNOWN_BUGS[(db, path)]}: {EMPTY_PROJECT_BUG}",
-                    )
-                ]
-                if (db, path) in KNOWN_BUGS
-                else []
-            )
-            yield pytest.param(db, path, marks=marks, id=f"{db}-{path}")
+            yield pytest.param(db, path, id=f"{db}-{path}")
 
 
 @pytest.mark.parametrize("db,path", list(project_page_params()))
