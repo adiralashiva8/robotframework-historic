@@ -35,7 +35,6 @@ def test_index_200(client):
 
 EMPTY_PROJECT_BUG = "app bug: page 500s when project has no executions"
 KNOWN_BUGS = {
-    ("empty_project", "tmetrics"): "QE-7656",
     ("empty_project", "flaky"): "QE-7657",
 }
 # dashboard redirects by design when suite/test or execution rows are missing

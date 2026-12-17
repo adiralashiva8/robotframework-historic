@@ -326,6 +326,8 @@ def tmetrics(db):
     # Get last row execution ID
     cursor.execute("SELECT Execution_Id from TB_EXECUTION order by Execution_Id desc LIMIT 1;")
     data = cursor.fetchone()
+    if data is None:
+        return render_template('tmetrics.html', data=(), db_name=db)
     # Get testcase results of execution id (typically last executed)
     cursor.execute("SELECT * from TB_TEST WHERE Execution_Id=%s;" % data)
     data = cursor.fetchall()
