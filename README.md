@@ -122,7 +122,7 @@ Run every command from the root of your working copy (the clone or worktree you 
    ```
    docker compose up -d db
    ```
-2. Run the full suite. The first run builds the `tests` image. Expect a summary like `65 passed, 1 xfailed`:
+2. Run the full suite. The first run builds the `tests` image. Expect a summary like `66 passed`:
    ```
    docker compose --profile test run --rm tests
    ```
@@ -137,7 +137,7 @@ Run every command from the root of your working copy (the clone or worktree you 
 
 The repo is mounted into the container, so local code edits are picked up without rebuilding. Rebuild with `docker compose --profile test build tests` only after changing `requirements.txt` or `requirements-test.txt`.
 
-Tests leave the seed DBs unchanged; destructive tests use throwaway `pytest_<hex>` databases. The same suite runs in the `build-and-smoke` PR check. One known app bug is tracked as strict `xfail`: QE-7657 (`/<db>/flaky`) returns 500 on a project with no executions.
+Tests leave the seed DBs unchanged; destructive tests use throwaway `pytest_<hex>` databases. The same suite runs in the `build-and-smoke` PR check.
 
 ---
 
